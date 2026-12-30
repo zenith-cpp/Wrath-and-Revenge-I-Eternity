@@ -42,7 +42,7 @@ int Character::overall_damage(int weapon_damage) const {
 }
 
 int Character::max_health() const {
-    return 50 + given_attributes.endurance * 10;
+    return 80 + given_attributes.endurance * 6;
 }
 
 int Character::get_health() const {
@@ -65,7 +65,10 @@ void Character::level_up(int amount) {
         int answer = read_choice(1, 5, "");
         if (answer == 1) add_strength(5);
         if (answer == 2) add_intelligence(5);
-        if (answer == 3) add_endurance(5);
+        if (answer == 3) {
+            add_endurance(5);
+            health = max_health();
+        }
         if (answer == 4) add_willpower(5);
         if (answer == 5) add_dexterity(5);
     }
